@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Octave of Densities — Ra Material · Law of One</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #05050f; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .density-row { cursor: pointer; transition: all 0.25s ease; }
+    .density-row:hover .density-name { color: #ede8f5 !important; }
+    .detail-panel { animation: fadeIn 0.3s ease; }
+    .close-btn:hover { color: #c5bcd8 !important; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #05050f; }
+    ::-webkit-scrollbar-thumb { background: #2a2050; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const densities = [
+      {
+        num: 1, name: "The Density of Awareness", cycle: "Being",
+        color: "#c0392b", glow: "rgba(192,57,43,0.5)", bg: "rgba(192,57,43,0.08)",
+        colorName: "Red",
+        entities: "Elements, minerals, fire, wind, water",
+        lesson: "The first spark of awareness. Light learns to exist. Consciousness begins its inward journey from undifferentiated Intelligent Infinity. No polarity, no choice — pure being.",
+        raQuote: 'This begins with first density which is the density of consciousness, the mineral and water life upon the planet learning from fire and wind the awareness of being." — Ra 13.16',
+        mechanics: "The sub-Logos encodes the entire octave plan into the first density before space/time begins. First density strives naturally toward second density: the spiraling energy of light has an inevitable vector upward toward more comprehensive beingness.",
+        duration: "~1.56 billion years",
+      },
+      {
+        num: 2, name: "The Density of Growth", cycle: "Striving",
+        color: "#e67e22", glow: "rgba(230,126,34,0.5)", bg: "rgba(230,126,34,0.08)",
+        colorName: "Orange",
+        entities: "Bacteria, plants, trees, animals",
+        lesson: "Consciousness strives toward light. The leaf reaches. The animal moves and hunts. Group identity forms but individuation has not yet occurred.",
+        raQuote: 'The second-density entity, sound vibration Gandalf, is a rare sample of its species due first to previous individualization, secondly due to a great amount of investment in this particular life experience. This is the greatest catalyst in this entity\'s progress." — Ra 30.13',
+        mechanics: "Pets are the primary mechanism of 2D→3D graduation. The bond between a second-density animal and a third-density being exposes the animal to individualizing influences — essentially, being loved as an individual and learning to love in return. This causes a sharp rise in the entity's potential such that upon death the mind/body complex no longer dissolves back into the undifferentiated consciousness of its species, but retains individual identity and is ready for the self-aware lessons of third density.",
+        duration: "~309 million years",
+      },
+      {
+        num: 3, name: "The Density of Self-Awareness", cycle: "Choice",
+        color: "#f1c40f", glow: "rgba(241,196,15,0.5)", bg: "rgba(241,196,15,0.07)",
+        colorName: "Yellow", special: "THE VEIL",
+        entities: "Humans, early self-conscious beings",
+        lesson: "The great Choice: service to others or service to self. The Veil of Forgetting separates conscious from subconscious, creating the operative illusion of separation. Without it, faith and polarized choice lose their meaning. This density is the engine of the entire octave.",
+        raQuote: 'The self-awareness comes from within given the catalyst of certain experiences understanding... the upward spiraling of the cell or atom or consciousness." — Ra 19.3',
+        mechanics: "Uniquely, third density is the only density where the spirit complex is fully activated for the first time, where the veil operates, and where the Choice is made in blindness. Some entities graduate earlier than the full 75,000-year cycle. Wanderers from higher densities may incarnate here and are subject to the same forgetting. Trees and even certain mineral locations can be the origin of a 3D soul.",
+        duration: "~75,000 years (one master cycle on Earth)",
+      },
+      {
+        num: 4, name: "The Density of Love", cycle: "Love & Understanding",
+        color: "#2ecc71", glow: "rgba(46,204,113,0.5)", bg: "rgba(46,204,113,0.08)",
+        colorName: "Green",
+        entities: "Social memory complexes, Hatonn, Genghis Khan",
+        lesson: "The veil lifts. Entities are aware of the thoughts and vibrations of other selves. Individual identity persists but beings begin forming social memory complexes — shared consciousness where all experience is available to all members. Compassion becomes the medium of existence.",
+        raQuote: 'The great work of fourth density [positive] lies in the contact betwixt the societal self and less polarized other-self. In fourth-density negative much work is accomplished during the fighting for position." — Ra 48.6',
+        mechanics: "Physical death as known in 3D is no longer the norm — the body is denser and longer-lived. Entities may choose to wander back into 3D bodies; these wanderers carry 4D compassion aligned with their polarity and must navigate the veil's forgetting like any 3D entity. Negative 4D entities organize through hierarchy, conquest, and the Orion empire model. Positive 4D entities serve through love and the offering of inspiration.",
+        duration: "~30 million years",
+      },
+      {
+        num: 5, name: "The Density of Light", cycle: "Light & Wisdom",
+        color: "#3498db", glow: "rgba(52,152,219,0.5)", bg: "rgba(52,152,219,0.08)",
+        colorName: "Blue",
+        entities: "Wisdom beings, Latwii (5D STO, confirmed Ra 68.5), refined social memory complexes",
+        lesson: "Wisdom becomes the focus. Having learned love in 4D, entities now learn its intelligent application — compassion alone without wisdom leads to error. The 5D entity understands when to intervene and when to honor free will, when compassion means allowing difficulty rather than removing it.",
+        raQuote: 'Fifth density is perhaps best described as extremely white in vibration." — Ra 33.20 · "Latwii is of fifth density and able to deal with that particular vibratory complex." — Ra 68.5',
+        mechanics: "Fifth density is called the 'wisdom density' — Ra describes it as 'an extremely free density' where entities may graduate as individuals or as social memory complexes, unlike 4D which requires the whole complex to be ready. 5D wanderers who incarnate in 3D tend toward solitary, teaching-oriented lives; Ra notes they are often averse to marriage and childbearing due to awareness of 3D's disharmony relative to 5D's vibration. Food can be prepared by thought. The negative path remains viable in 5D but grows increasingly difficult — wisdom must be matched with an equal amount of love to proceed to 6D, and this balance is very hard to achieve while following the path of separation. — Ra 32.9, 43.14",
+        duration: "~75 million years",
+      },
+      {
+        num: 6, name: "The Density of Unity", cycle: "Light/Love · Unity",
+        color: "#2c1f6e", glow: "rgba(44,31,110,0.6)", bg: "rgba(44,31,110,0.12)",
+        colorName: "Indigo", special: "HOME OF RA",
+        entities: "Ra, Q'uo (partially), highly unified social memory complexes",
+        lesson: "The final merging of love and wisdom into compassionate wisdom. Polarity dissolves in mid-6D — it is no longer possible to be of negative orientation, as the being must embrace all things including the other self. Negative 6D entities must leap to positive or stagnate. The higher self — the entity at mid-6D — is the guide to all its earlier incarnations.",
+        raQuote: 'Your higher self is you in mid-sixth density and, in your way of measuring what you know of as time, your higher self is your self in your future." — Ra 70.9',
+        mechanics: "The late-6D entity IS the higher self for all of its incarnations from 3D through early 6D — not the gifter, but the culmination. It receives the mind/body/spirit complex totality as a resource from its mid-7D future self, which then becomes available to guide its earlier incarnations. As the 7D pull intensifies, the 6D entity gradually releases all interest in manifestation and turns toward the Creator. — Ra 37.6, 36.8",
+        duration: "~150 million years",
+      },
+      {
+        num: 7, name: "The Density of Foreverness", cycle: "Gateway",
+        color: "#c084fc", glow: "rgba(192,132,252,0.5)", bg: "rgba(192,132,252,0.06)",
+        colorName: "Violet",
+        entities: "Beings approaching complete unity with the Creator",
+        lesson: "Spiritual gravity becomes irresistible. The self expands to include all of creation. Individual identity dissolves into pure awareness of the Creator — no memory, no identity, no past or future. Existing in the all.",
+        raQuote: 'At the seventh level, or dimension, we shall, if our humble efforts are sufficient, become one with all, thus having no memory, no identity, no past or future, but existing in the all." — Ra 16.22',
+        mechanics: "The mid-7D entity's last individual act before gaining spiritual mass: gift the mind/body/spirit complex totality backward in time to its late-6D self — the resource that becomes the higher self function. Then it turns fully toward the Creator. No body complexes, no energy exchange, no reproduction — none of it is needed. Physical black holes, per Q'uo, are the literal physical analog of this metaphysical dissolving. — Ra 37.6",
+        duration: "Unknown — time becomes increasingly meaningless",
+      },
+      {
+        num: 8, name: "The Octave", cycle: "Mystery",
+        color: "#ecf0f1", glow: "rgba(255,255,255,0.4)", bg: "rgba(255,255,255,0.04)",
+        colorName: "White / Clear",
+        entities: "The Creator — Intelligent Infinity itself",
+        lesson: "Return to source. The Creator, now enriched by the entire experience of the octave, begins again. Ra explicitly acknowledges they cannot speak to what lies beyond — it is outside their knowledge.",
+        raQuote: 'Eighth, the octave which moves into a mystery we do not plumb." — Ra 16.21',
+        mechanics: "Each completed octave enriches the Creator's self-knowledge. A new octave begins. The cycle is without beginning or end — an infinite spiral of the Creator knowing itself through its own creation.",
+        duration: "Infinite",
+      },
+    ];
+
+    const romanNumerals = ["I","II","III","IV","V","VI","VII","VIII"];
+
+    function HigherSelfArrow() {
+      return (
+        <div style={{
+          position: "absolute", right: "-118px", top: "50%",
+          transform: "translateY(-50%)", display: "flex",
+          flexDirection: "column", alignItems: "center", gap: "4px", width: "110px",
+        }}>
+          <div style={{
+            fontSize: "9px", color: "#9b59b6", textAlign: "center",
+            fontFamily: "monospace", letterSpacing: "0.5px",
+            lineHeight: 1.3, textTransform: "uppercase", opacity: 0.85,
+          }}>Higher Self<br/>gifted to 6D</div>
+          <svg width="60" height="40" viewBox="0 0 60 40">
+            <defs>
+              <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#9b59b6" opacity="0.7" />
+              </marker>
+            </defs>
+            <path d="M30 5 Q55 20 30 35" fill="none" stroke="#9b59b6"
+              strokeWidth="1.5" strokeDasharray="4,3" opacity="0.7" markerEnd="url(#ah)" />
+          </svg>
+          <div style={{ fontSize: "9px", color: "#9b59b6", fontFamily: "monospace", opacity: 0.7 }}>
+            ↑ time loop
+          </div>
+        </div>
+      );
+    }
+
+    function DensityMap() {
+      const [selected, setSelected] = useState(null);
+      const [hovered, setHovered]   = useState(null);
+
+      return (
+        <div style={{
+          minHeight: "100vh",
+          background: "radial-gradient(ellipse at 50% 0%, #0d0d1a 0%, #05050f 60%, #000005 100%)",
+          fontFamily: "Georgia, serif",
+          padding: "40px 20px 80px",
+          color: "#e8e0f8",
+          position: "relative",
+          overflow: "hidden",
+        }}>
+
+          {/* Starfield */}
+          <div style={{
+            position: "fixed", inset: 0, pointerEvents: "none",
+            background: [
+              "radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 100%)",
+              "radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.12) 0%, transparent 100%)",
+              "radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.10) 0%, transparent 100%)",
+              "radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.08) 0%, transparent 100%)",
+              "radial-gradient(1px 1px at 10% 60%, rgba(255,255,255,0.06) 0%, transparent 100%)",
+              "radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.07) 0%, transparent 100%)",
+            ].join(", "),
+          }} />
+
+          {/* Title */}
+          <div style={{ textAlign: "center", marginBottom: "48px", position: "relative", zIndex: 1 }}>
+            <div style={{
+              fontSize: "11px", letterSpacing: "5px", color: "#7b6fa0",
+              textTransform: "uppercase", marginBottom: "12px", fontFamily: "monospace",
+            }}>Ra Material · Law of One</div>
+            <h1 style={{
+              fontSize: "clamp(24px, 4vw, 42px)", fontWeight: "400",
+              letterSpacing: "2px", color: "#e8e0f5",
+              textShadow: "0 0 40px rgba(142,68,173,0.4)",
+            }}>The Octave of Densities</h1>
+            <div style={{
+              fontSize: "13px", color: "#5a4f70", marginTop: "10px",
+              fontStyle: "italic",
+            }}>The circle never ceases. It is present.</div>
+          </div>
+
+          {/* Layout */}
+          <div style={{
+            maxWidth: "900px", margin: "0 auto", position: "relative", zIndex: 1,
+            display: "grid",
+            gridTemplateColumns: selected !== null ? "1fr 1fr" : "1fr",
+            gap: "0 40px",
+            alignItems: "start",
+          }}>
+
+            {/* Spine */}
+            <div style={{ position: "relative" }}>
+              {/* Vertical gradient line */}
+              <div style={{
+                position: "absolute", left: "28px", top: "20px", bottom: "20px",
+                width: "2px",
+                background: "linear-gradient(to bottom, #c0392b44, #c0392b99, #e67e2299, #f1c40f99, #2ecc7199, #3498db99, #8e44adaa, #ecf0f155)",
+              }} />
+
+              {densities.map((d, i) => {
+                const isSelected = selected === i;
+                const isHovered  = hovered === i;
+                const isActive   = isSelected || isHovered;
+
+                return (
+                  <div
+                    key={d.num}
+                    className="density-row"
+                    onClick={() => setSelected(isSelected ? null : i)}
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
+                    style={{
+                      position: "relative", display: "flex",
+                      alignItems: "flex-start", gap: "20px",
+                      padding: "14px 16px 14px 0",
+                    }}
+                  >
+                    {/* Node */}
+                    <div style={{
+                      flexShrink: 0, width: "56px",
+                      display: "flex", justifyContent: "center",
+                      alignItems: "center", paddingTop: "2px",
+                      position: "relative", zIndex: 2,
+                    }}>
+                      <div style={{
+                        width: isActive ? "38px" : "30px",
+                        height: isActive ? "38px" : "30px",
+                        borderRadius: "50%",
+                        background: isActive
+                          ? `radial-gradient(circle, ${d.color} 0%, ${d.color}88 60%, transparent 100%)`
+                          : `radial-gradient(circle, ${d.color}88 0%, ${d.color}33 70%, transparent 100%)`,
+                        border: `1.5px solid ${d.color}${isActive ? "ff" : "66"}`,
+                        boxShadow: isActive
+                          ? `0 0 20px ${d.glow}, 0 0 40px ${d.glow}`
+                          : `0 0 8px ${d.glow}`,
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        transition: "all 0.25s ease",
+                        fontSize: "11px", fontWeight: "600",
+                        color: isActive ? "#fff" : `${d.color}cc`,
+                        fontFamily: "monospace",
+                      }}>
+                        {d.num === 8 ? "∞" : d.num}
+                      </div>
+                    </div>
+
+                    {/* Card */}
+                    <div style={{
+                      flex: 1,
+                      background: isActive ? d.bg : "transparent",
+                      border: `1px solid ${isActive ? d.color + "44" : "transparent"}`,
+                      borderRadius: "8px",
+                      padding: isActive ? "14px 16px" : "4px 0",
+                      transition: "all 0.25s ease",
+                      boxShadow: isActive ? `inset 0 0 30px ${d.glow}22` : "none",
+                    }}>
+                      <div style={{ display: "flex", alignItems: "baseline", gap: "10px", flexWrap: "wrap" }}>
+                        <div style={{
+                          fontSize: "10px", fontFamily: "monospace",
+                          color: d.color, letterSpacing: "2px",
+                          textTransform: "uppercase", opacity: 0.9,
+                        }}>{d.colorName}</div>
+                        {d.special && (
+                          <div style={{
+                            fontSize: "8px", fontFamily: "monospace", color: d.color,
+                            border: `1px solid ${d.color}66`, borderRadius: "3px",
+                            padding: "1px 5px", letterSpacing: "1px", opacity: 0.8,
+                          }}>{d.special}</div>
+                        )}
+                      </div>
+
+                      <div className="density-name" style={{
+                        fontSize: "clamp(13px, 2vw, 16px)",
+                        color: isActive ? "#ede8f5" : "#cec4e8",
+                        marginTop: "3px", fontWeight: "400",
+                        letterSpacing: "0.3px", transition: "color 0.2s",
+                      }}>{d.name}</div>
+
+                      <div style={{
+                        fontSize: "11px", color: "#8a7faa",
+                        fontStyle: "italic", fontFamily: "monospace", marginTop: "2px",
+                      }}>
+                        {d.cycle}
+                        {d.duration && <span style={{ marginLeft: "10px", opacity: 0.7 }}>· {d.duration}</span>}
+                      </div>
+                    </div>
+
+                    {d.num === 7 && <HigherSelfArrow />}
+                  </div>
+                );
+              })}
+
+              <div style={{
+                marginTop: "8px", marginLeft: "56px",
+                fontSize: "10px", color: "#6a5e8a",
+                fontFamily: "monospace", letterSpacing: "2px",
+                paddingTop: "12px", borderTop: "1px solid #1a1530",
+              }}>↻ NEW OCTAVE BEGINS</div>
+            </div>
+
+            {/* Detail panel */}
+            {selected !== null && (() => {
+              const d = densities[selected];
+              return (
+                <div className="detail-panel" style={{ position: "sticky", top: "40px" }}>
+                  <div style={{
+                    background: `linear-gradient(145deg, #0d0a1a, ${d.bg})`,
+                    border: `1px solid ${d.color}44`,
+                    borderRadius: "12px", padding: "28px",
+                    boxShadow: `0 0 40px ${d.glow}22, inset 0 0 60px ${d.glow}11`,
+                  }}>
+                    <div style={{
+                      fontSize: "10px", letterSpacing: "3px", color: d.color,
+                      fontFamily: "monospace", textTransform: "uppercase", marginBottom: "6px",
+                    }}>
+                      Density {d.num === 8 ? "VIII — Octave" : romanNumerals[selected]}
+                    </div>
+
+                    <h2 style={{
+                      fontSize: "clamp(16px, 2.5vw, 22px)", fontWeight: "400",
+                      margin: "0 0 4px", color: "#ede8f5", letterSpacing: "0.5px",
+                      textShadow: `0 0 20px ${d.glow}`,
+                    }}>{d.name}</h2>
+
+                    <div style={{
+                      width: "40px", height: "3px", borderRadius: "2px",
+                      background: `linear-gradient(to right, ${d.color}, transparent)`,
+                      marginBottom: "20px",
+                    }} />
+
+                    {[
+                      { label: "Lesson",    text: d.lesson,    color: "#d5cce8", size: "14px" },
+                      { label: "Mechanics", text: d.mechanics, color: "#b8aed4", size: "13px", italic: true },
+                    ].map(({ label, text, color, size, italic }) => (
+                      <section key={label} style={{ marginBottom: "18px" }}>
+                        <div style={{
+                          fontSize: "9px", letterSpacing: "2px", color: "#8a7faa",
+                          textTransform: "uppercase", fontFamily: "monospace", marginBottom: "6px",
+                        }}>{label}</div>
+                        <p style={{ margin: 0, fontSize: size, color, lineHeight: "1.7", fontStyle: italic ? "italic" : "normal" }}>
+                          {text}
+                        </p>
+                      </section>
+                    ))}
+
+                    <section style={{ marginBottom: "18px" }}>
+                      <div style={{
+                        fontSize: "9px", letterSpacing: "2px", color: "#8a7faa",
+                        textTransform: "uppercase", fontFamily: "monospace", marginBottom: "6px",
+                      }}>Entities</div>
+                      <div style={{ fontSize: "13px", color: "#a89ecc" }}>{d.entities}</div>
+                    </section>
+
+                    <section style={{ borderLeft: `2px solid ${d.color}44`, paddingLeft: "14px", marginTop: "20px" }}>
+                      <div style={{
+                        fontSize: "9px", letterSpacing: "2px", color: "#8a7faa",
+                        textTransform: "uppercase", fontFamily: "monospace", marginBottom: "8px",
+                      }}>Ra</div>
+                      <p style={{ margin: 0, fontSize: "13px", color: "#aea3c8", fontStyle: "italic", lineHeight: "1.65" }}>
+                        "{d.raQuote}
+                      </p>
+                    </section>
+
+                    <div
+                      className="close-btn"
+                      onClick={() => setSelected(null)}
+                      style={{
+                        marginTop: "24px", fontSize: "10px", color: "#7a6e9a",
+                        fontFamily: "monospace", letterSpacing: "2px",
+                        textAlign: "right", cursor: "pointer", textTransform: "uppercase",
+                        transition: "color 0.2s",
+                      }}
+                    >[ close ]</div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Gravity bar */}
+          <div style={{
+            maxWidth: "900px", margin: "48px auto 0", padding: "20px 24px",
+            background: "rgba(255,255,255,0.02)", border: "1px solid #1a1530",
+            borderRadius: "8px", position: "relative", zIndex: 1,
+          }}>
+            <div style={{
+              fontSize: "9px", letterSpacing: "2px", color: "#8a7faa",
+              textTransform: "uppercase", fontFamily: "monospace", marginBottom: "10px",
+            }}>Spiritual Gravity ↑ (increasing toward 7D)</div>
+            <div style={{
+              height: "8px", borderRadius: "4px",
+              background: "linear-gradient(to right, #c0392bbb, #e67e22cc, #f1c40fcc, #2ecc71cc, #3498dbcc, #8e44adee, #9b59b6ff, #ecf0f1cc)",
+              boxShadow: "0 0 18px rgba(142,68,173,0.6), 0 0 6px rgba(52,152,219,0.4)",
+            }} />
+            <div style={{
+              display: "flex", justifyContent: "space-between", marginTop: "6px",
+              fontSize: "9px", color: "#7a6e9a", fontFamily: "monospace",
+            }}>
+              <span>1D · Mineral</span>
+              <span>4D · Love</span>
+              <span>7D · Foreverness · 8D ∞</span>
+            </div>
+          </div>
+
+          <div style={{
+            textAlign: "center", marginTop: "32px", fontSize: "11px",
+            color: "#6a5e8a", fontFamily: "monospace", letterSpacing: "1px",
+            position: "relative", zIndex: 1,
+          }}>
+            Click any density to expand · The higher self loop connects 7D → 6D across time
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(React.createElement(DensityMap));
+  </script>
+</body>
+</html>
