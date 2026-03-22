@@ -9,7 +9,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #05050f; }
+    body { background: #060c18; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateX(10px); }
       to   { opacity: 1; transform: translateX(0); }
@@ -78,20 +78,20 @@
         num: 5, name: "The Density of Light", cycle: "Light & Wisdom",
         color: "#3498db", glow: "rgba(52,152,219,0.5)", bg: "rgba(52,152,219,0.08)",
         colorName: "Blue",
-        entities: "Wisdom beings, Latwii (5D STO, confirmed Ra 68.5), refined social memory complexes",
+        entities: "Wisdom beings, Latwii, Jesus",
         lesson: "Wisdom becomes the focus. Having learned love in 4D, entities now learn its intelligent application — compassion alone without wisdom leads to error. The 5D entity understands when to intervene and when to honor free will, when compassion means allowing difficulty rather than removing it.",
-        raQuote: 'Fifth density is perhaps best described as extremely white in vibration." — Ra 33.20 · "Latwii is of fifth density and able to deal with that particular vibratory complex." — Ra 68.5',
-        mechanics: "Fifth density is called the 'wisdom density' — Ra describes it as 'an extremely free density' where entities may graduate as individuals or as social memory complexes, unlike 4D which requires the whole complex to be ready. 5D wanderers who incarnate in 3D tend toward solitary, teaching-oriented lives; Ra notes they are often averse to marriage and childbearing due to awareness of 3D's disharmony relative to 5D's vibration. Food can be prepared by thought. The negative path remains viable in 5D but grows increasingly difficult — wisdom must be matched with an equal amount of love to proceed to 6D, and this balance is very hard to achieve while following the path of separation. — Ra 32.9, 43.14",
+        raQuote: 'Fifth density is perhaps best described as extremely white in vibration." — Ra 33.20',
+        mechanics: "Entities may graduate as individuals or as social memory complexes, unlike 4D which requires the whole complex to be ready. The negative path remains viable in 5D but grows increasingly difficult — wisdom must be matched with an equal amount of love to proceed to 6D, and this balance is very hard to achieve while following the path of separation. For either path entities are intensifying rather than potentiating.",
         duration: "~75 million years",
       },
       {
         num: 6, name: "The Density of Unity", cycle: "Light/Love · Unity",
-        color: "#2c1f6e", glow: "rgba(44,31,110,0.6)", bg: "rgba(44,31,110,0.12)",
+        color: "#6a4fbd", glow: "rgba(106,79,189,0.6)", bg: "rgba(106,79,189,0.12)",
         colorName: "Indigo", special: "HOME OF RA",
         entities: "Ra, Q'uo (partially), highly unified social memory complexes",
-        lesson: "The final merging of love and wisdom into compassionate wisdom. Polarity dissolves in mid-6D — it is no longer possible to be of negative orientation, as the being must embrace all things including the other self. Negative 6D entities must leap to positive or stagnate. The higher self — the entity at mid-6D — is the guide to all its earlier incarnations.",
+        lesson: "The final merging of love and wisdom into compassionate wisdom. Polarity dissolves in mid-6D — it is no longer possible to be of negative orientation, as the being must embrace all things including the other self. The negative 6D entity consciously chooses an instantaneous energy reorientation so that it may continue its evolution.",
         raQuote: 'Your higher self is you in mid-sixth density and, in your way of measuring what you know of as time, your higher self is your self in your future." — Ra 70.9',
-        mechanics: "The late-6D entity IS the higher self for all of its incarnations from 3D through early 6D — not the gifter, but the culmination. It receives the mind/body/spirit complex totality as a resource from its mid-7D future self, which then becomes available to guide its earlier incarnations. As the 7D pull intensifies, the 6D entity gradually releases all interest in manifestation and turns toward the Creator. — Ra 37.6, 36.8",
+        mechanics: "The late-6D entity is the higher self for all of its incarnations from 3D through early 6D. It receives the mind/body/spirit complex totality as a resource from its mid-7D future self, which then becomes available to guide its earlier incarnations. Occasionally a 6D negative entity becomes a Wanderer in an effort to continue to polarize towards the negative. This is extremely unusual. As the 7D pull intensifies, the 6D entity gradually releases all interest in manifestation and turns toward the Creator.",
         duration: "~150 million years",
       },
       {
@@ -101,7 +101,7 @@
         entities: "Beings approaching complete unity with the Creator",
         lesson: "Spiritual gravity becomes irresistible. The self expands to include all of creation. Individual identity dissolves into pure awareness of the Creator — no memory, no identity, no past or future. Existing in the all.",
         raQuote: 'At the seventh level, or dimension, we shall, if our humble efforts are sufficient, become one with all, thus having no memory, no identity, no past or future, but existing in the all." — Ra 16.22',
-        mechanics: "The mid-7D entity's last individual act before gaining spiritual mass: gift the mind/body/spirit complex totality backward in time to its late-6D self — the resource that becomes the higher self function. Then it turns fully toward the Creator. No body complexes, no energy exchange, no reproduction — none of it is needed. Physical black holes, per Q'uo, are the literal physical analog of this metaphysical dissolving. — Ra 37.6",
+        mechanics: "The mid-7D entity's last individual act before gaining spiritual mass: gift the mind/body/spirit complex totality backward in time to its late-6D self — the resource that becomes the higher self function. Then it turns fully toward the Creator. No body complexes, no energy exchange, no reproduction — none of it is needed. Physical black holes, per Q'uo, are the literal physical analog of this metaphysical dissolving.",
         duration: "Unknown — time becomes increasingly meaningless",
       },
       {
@@ -121,25 +121,25 @@
     function HigherSelfArrow() {
       return (
         <div style={{
-          position: "absolute", right: "-118px", top: "50%",
-          transform: "translateY(-50%)", display: "flex",
-          flexDirection: "column", alignItems: "center", gap: "4px", width: "110px",
+          position: "absolute", right: "-68px", top: "-28px",
+          display: "flex", flexDirection: "column",
+          alignItems: "center", gap: "4px", width: "110px",
         }}>
           <div style={{
-            fontSize: "9px", color: "#9b59b6", textAlign: "center",
+            fontSize: "9px", color: "#c084fc", textAlign: "center",
             fontFamily: "monospace", letterSpacing: "0.5px",
             lineHeight: 1.3, textTransform: "uppercase", opacity: 0.85,
-          }}>Higher Self<br/>gifted to 6D</div>
-          <svg width="60" height="40" viewBox="0 0 60 40">
+          }}>7D gifts totality<br/>to 6D self</div>
+          <svg width="60" height="44" viewBox="0 0 60 44" style={{transform: "scaleY(-1)"}}>
             <defs>
               <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-                <polygon points="0 0, 6 3, 0 6" fill="#9b59b6" opacity="0.7" />
+                <polygon points="0 0, 6 3, 0 6" fill="#c084fc" opacity="0.7" />
               </marker>
             </defs>
-            <path d="M30 5 Q55 20 30 35" fill="none" stroke="#9b59b6"
+            <path d="M30 5 Q55 22 30 39" fill="none" stroke="#c084fc"
               strokeWidth="1.5" strokeDasharray="4,3" opacity="0.7" markerEnd="url(#ah)" />
           </svg>
-          <div style={{ fontSize: "9px", color: "#9b59b6", fontFamily: "monospace", opacity: 0.7 }}>
+          <div style={{ fontSize: "9px", color: "#c084fc", fontFamily: "monospace", opacity: 0.7 }}>
             ↑ time loop
           </div>
         </div>
@@ -153,7 +153,7 @@
       return (
         <div style={{
           minHeight: "100vh",
-          background: "radial-gradient(ellipse at 50% 0%, #0d0d1a 0%, #05050f 60%, #000005 100%)",
+          background: "radial-gradient(ellipse at 50% 0%, #0e1a2e 0%, #0a1020 60%, #060c18 100%)",
           fontFamily: "Georgia, serif",
           padding: "40px 20px 80px",
           color: "#e8e0f8",
@@ -186,9 +186,9 @@
               textShadow: "0 0 40px rgba(142,68,173,0.4)",
             }}>The Octave of Densities</h1>
             <div style={{
-              fontSize: "13px", color: "#5a4f70", marginTop: "10px",
+              fontSize: "13px", color: "#7a6e9a", marginTop: "10px",
               fontStyle: "italic",
-            }}>The circle never ceases. It is present.</div>
+            }}>In each infinitesimal part of yourself resides the One.</div>
           </div>
 
           {/* Layout */}
@@ -204,9 +204,10 @@
             <div style={{ position: "relative" }}>
               {/* Vertical gradient line */}
               <div style={{
-                position: "absolute", left: "28px", top: "20px", bottom: "20px",
+                position: "absolute", left: "27px", top: "30px", bottom: "86px",
                 width: "2px",
-                background: "linear-gradient(to bottom, #c0392b44, #c0392b99, #e67e2299, #f1c40f99, #2ecc7199, #3498db99, #8e44adaa, #ecf0f155)",
+                background: "linear-gradient(to bottom, #c0392b 0%, #e67e22 14.3%, #f1c40f 28.6%, #2ecc71 42.9%, #3498db 57.1%, #6a4fbd 71.4%, #c084fc 85.7%, #ecf0f1 100%)",
+                opacity: 0.7,
               }} />
 
               {densities.map((d, i) => {
@@ -234,7 +235,17 @@
                       alignItems: "center", paddingTop: "2px",
                       position: "relative", zIndex: 2,
                     }}>
+                      {/* Backing circle — blocks gradient line behind bubble */}
                       <div style={{
+                        position: "absolute",
+                        width: isActive ? "38px" : "30px",
+                        height: isActive ? "38px" : "30px",
+                        borderRadius: "50%",
+                        background: "#0a1020",
+                        zIndex: 0,
+                      }} />
+                      <div style={{
+                        position: "relative", zIndex: 1,
                         width: isActive ? "38px" : "30px",
                         height: isActive ? "38px" : "30px",
                         borderRadius: "50%",
@@ -247,7 +258,7 @@
                           : `0 0 8px ${d.glow}`,
                         display: "flex", alignItems: "center", justifyContent: "center",
                         transition: "all 0.25s ease",
-                        fontSize: "11px", fontWeight: "600",
+                        fontSize: "13px", fontWeight: "600",
                         color: isActive ? "#fff" : `${d.color}cc`,
                         fontFamily: "monospace",
                       }}>
@@ -296,7 +307,7 @@
                       </div>
                     </div>
 
-                    {d.num === 7 && <HigherSelfArrow />}
+                    {d.num === 7 && selected === 6 && <HigherSelfArrow />}
                   </div>
                 );
               })}
